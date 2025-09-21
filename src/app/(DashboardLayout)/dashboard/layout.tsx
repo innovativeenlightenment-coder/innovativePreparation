@@ -290,6 +290,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Container
           sx={{
             paddingTop: "20px",
+            padding:"12px",
             maxWidth: "100vw",
             overflowX: "hidden",
           }}

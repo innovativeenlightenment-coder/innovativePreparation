@@ -27,6 +27,9 @@
   padding: 5mm; /* optional, looks good in PDF */
 }
 
+.select-test-table td{
+  padding: 2px;
+}
 
 .pdf-only {
   display: none;

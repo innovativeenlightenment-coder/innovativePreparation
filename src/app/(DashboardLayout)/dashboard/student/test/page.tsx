@@ -483,7 +483,7 @@ const leftCount = totalQuestions - answeredQuesCount;
       </Box>
       )}
 
-      <Grid container spacing={2} sx={{ px: 2 }}>
+      <Grid container gap={2} sx={{ px: 0 }}>
         {/* Left Side - Questions */}
         <Grid item xs={12} md={8} alignItems={"center"} display={"flex"} flexDirection={"column"}>
           {/* Timer */}
@@ -495,11 +495,12 @@ const leftCount = totalQuestions - answeredQuesCount;
               textAlign: "center",
               borderRadius: 2,
               position: isTimerSticky ? "fixed" : "unset",
-              top: isTimerSticky ? 80 : "auto",
+              top: isTimerSticky ? 60 : "auto",
               width: isTimerSticky
                 ? { xs: "95%", md: "550px", lg: "700px" }
                 : { xs: "100%", md: "100%" },
               zIndex: 100,
+
               bgcolor: "#fff59d",
               border: "1px solid #fdd835",
               display:"flex",

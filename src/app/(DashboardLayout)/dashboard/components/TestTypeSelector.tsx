@@ -560,8 +560,8 @@ const filterRows = (rows: (CourseOption | SubjectOption | ChapterOption)[]) => {
     rows: (CourseOption | SubjectOption | ChapterOption)[],
     type: 'mock' | 'subject' | 'chapter'
   ) => (
-    <TableContainer>
-      <Table>
+    <TableContainer sx={{p:0}}>
+      <Table className='select-test-table'>
         <TableHead>
           <TableRow>
             {headers.map((h) => (
@@ -638,15 +638,31 @@ const filterRows = (rows: (CourseOption | SubjectOption | ChapterOption)[]) => {
     );
 
   return (
-    <Box sx={{ maxWidth: 1200, mx: 'auto', p: 3 }}>
+    <Box sx={{ maxWidth: 1200, mx: 'auto' }}>
       <Typography variant="h4" align="center" sx={{ mb: 4, color: '#1976d2' }}>
         Select Your Test Type
       </Typography>
 
-      <Paper elevation={3} sx={{ p: 4, borderRadius: 3 }}>
+      <Paper elevation={3} sx={{ p: 1, borderRadius: 3 }}>
 
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 3, flexWrap: 'wrap', gap: 2 ,}}>
-  <Tabs value={selectedTab} onChange={(e, v) => setSelectedTab(v)}>
+  <Tabs
+    value={selectedTab}
+    onChange={(e, v) => setSelectedTab(v)}
+    variant="scrollable"
+    scrollButtons="auto"
+    sx={{
+      flexGrow: 1,
+      minWidth: 240,
+      '@media (max-width:600px)': {
+        minWidth: 0,
+        width: '100%',
+        '.MuiTabs-flexContainer': {
+          flexDirection: 'column',
+        },
+      },
+    }}
+  >
     <Tab label="Mock Test" icon={<SchoolIcon />} iconPosition="start" />
     <Tab label="Subject Test" icon={<BookIcon />} iconPosition="start" />
     <Tab label="Chapter Test" icon={<MenuBookIcon />} iconPosition="start" />
@@ -663,7 +679,9 @@ const filterRows = (rows: (CourseOption | SubjectOption | ChapterOption)[]) => {
         fontSize: '14px',
         borderRadius: '4px',
         border: '1px solid #ccc',
-        minWidth: '250px',
+        minWidth: '240px',
+
+        // minWidth: 'fit-content',
        
       }}
     />

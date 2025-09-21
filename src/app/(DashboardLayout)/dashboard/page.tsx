@@ -2,11 +2,13 @@
 
 import { useEffect, useState } from 'react';
 import { useUser } from '@clerk/nextjs';
-import { useRouter } from 'next/navigation';
+import { redirect, useRouter } from 'next/navigation';
 import PageContainer from '@/app/(DashboardLayout)/dashboard/components/container/PageContainer';
 import { Box } from '@mui/material';
 import Loading from './loading';
 import PricingSection from '@/app/(Landing)/components/PricingSection';
+import { currentUser } from '@clerk/nextjs/dist/types/app-router/server/currentUser';
+
 
 const Dashboard = () => {
   const { isLoaded, isSignedIn, user } = useUser();
@@ -15,12 +17,12 @@ const Dashboard = () => {
   const [role, setRole] = useState<string | null>(null);
   const [isSubscribed, setIsSubscribed] = useState<boolean>(false);
   const [loading, setLoading] = useState(true);
-
+ 
   useEffect(() => {
     if (!isLoaded) return; // Wait until Clerk is ready
 
     if (!isSignedIn) {
-      router.push("/"); // Redirect on client
+      router.push("/login"); // Redirect on client
       return;
     }
 

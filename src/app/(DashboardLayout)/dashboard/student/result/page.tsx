@@ -391,7 +391,7 @@ const subjectsGroupedBySubject = Array.from(
 
                 {/* Test Details Grid */}
                 <Grid container spacing={3} sx={{ mb: 4 }}>
-              <Grid item xs={12} sm={6} md={3}>
+              <Grid item xs={12} sm={6} md={2.5} lg={2}>
                     <Box sx={{ textAlign: 'center', p: 1 }}>
                       <SchoolIcon sx={{ fontSize: 25, color: '#1976d2', mb: 0.5 }} />
                       <Typography variant="h6" sx={{ fontWeight: 'semibold' }}>
@@ -403,7 +403,7 @@ const subjectsGroupedBySubject = Array.from(
                     </Box>
                   </Grid>
                   {test.subject && test.subject !== "-" && (
-                    <Grid item xs={12} sm={6} md={3}>
+                    <Grid item xs={12} sm={6} md={2.5} lg={2}>
                       <Box sx={{ textAlign: 'center', p: 1 }}>
                         <AssignmentIcon sx={{ fontSize: 25, color: '#ff9800', mb: 0.5 }} />
                         <Typography variant="h6" sx={{ fontWeight: 'semibold' }}>
@@ -416,7 +416,7 @@ const subjectsGroupedBySubject = Array.from(
                     </Grid>
                   )}
                   {test.chapter && test.chapter !== "-" && (
-                    <Grid item xs={12} sm={6} md={3}>
+                    <Grid item xs={12} sm={6} md={2.5} lg={2}>
                       <Box sx={{ textAlign: 'center', p: 1 }}>
                         <MenuBookIcon sx={{ fontSize: 25, color: '#9c27b0', mb: 0.5 }} />
                         <Typography variant="h6" sx={{ fontWeight: 'semibold' }}>
@@ -428,7 +428,7 @@ const subjectsGroupedBySubject = Array.from(
                       </Box>
                     </Grid>
                   )}
-                  <Grid item xs={12} sm={6} md={3}>
+                  <Grid item xs={12} sm={6} md={2.5} lg={2}>
                     <Box sx={{ textAlign: 'center', p: 1 }}>
                       <TimerIcon sx={{ fontSize: 25, color: '#4caf50', mb: 0.5 }} />
                       <Typography variant="h6" sx={{ fontWeight: 'semibold' }}>
@@ -445,7 +445,7 @@ const subjectsGroupedBySubject = Array.from(
                       </Typography>
                     </Box>
                   </Grid>
-                  <Grid item xs={12} sm={6} md={3}>
+                  <Grid item xs={12} sm={6} md={2.5} lg={2}>
                     <Box sx={{ textAlign: 'center', p: 1 }}>
                        <EmojiEventsIcon  sx={{ fontSize: 25, color: '#0f5d7eff', mb: 0.5 }} />
                       <Typography variant="h6" sx={{ fontWeight: 'semibold' }}>

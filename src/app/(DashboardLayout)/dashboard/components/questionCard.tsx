@@ -18,7 +18,7 @@ export default function QuestionCard({index, data, selectedOption, onSelect }: P
       sx={{
             width:"-webkit-fill-available",
         mb: 3,
-        p: 3,
+        p: 1,
         border: "1px solid #ddd",
         borderRadius: 3,
         backgroundColor: "white",
