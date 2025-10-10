@@ -1,7 +1,7 @@
 'use client'
 
 import { useUser } from "@clerk/nextjs";
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import ContactSection from "./components/ContactSection";
 import ExamsSection from "./components/ExamsSection";
 import FeaturesSection from "./components/FeaturesSection";
@@ -14,7 +14,18 @@ import { Box } from "@mui/material";
 import Loading from "../loading";
 import { useRouter } from "next/navigation";
 // import "./landing.css";
+import SubscriptionPage from "./components/SubscriptionPage"
+import WhyUs from "./components/WhyUs"
+import { VolumeX, Volume2 } from "lucide-react";
 
+// Simple skeleton loader for video
+function VideoSkeleton() {
+  return (
+    <div className="w-full h-full flex items-center justify-center bg-gray-200 animate-pulse">
+      <span className="text-gray-500">Loading video...</span>
+    </div>
+  );
+}
 
 export default function Home() {
   const router=useRouter()
@@ -45,14 +56,57 @@ if(isLoading){
         color: 'text.primary'
       }}
     >
+      <Box
+        className={`w-full text-center p-1 font-medium transition-colors duration-500 ${
+           "bg-orange-500 text-yellow-800 tracking-wide"
+        }`}
+      >
+        <div className=" flex text-center w-full justify-center gap-4 items-center ">
+           <h1 className="bg-orange-700 px-2 pl-1 font-bold text-xl text-white text-shadow-pink-50 tracking-wider ">🎉 Special Offer </h1>  <h2 className=" p-1 font-bold text-sn text-amber-100">Practice with Purpose. Perform with Confidence — Enroll Today!</h2> <h2 className="border-1 border-amber-50 bg-green-600 p-2 font-bold rounded-2xl text-white"> 20% off </h2>  
+        </div>
+      
+      </Box>
+      
       <Navbar />
       <Box component="main">
+         
         <HeroSection />
+        <WhyUs />
         <FeaturesSection />
-        <ExamsSection />
-        <PricingSection />
+        {/* <ExamsSection /> */}
+        <SubscriptionPage />
+        {/* <PricingSection /> */}
         <TestimonialsSection />
         <ContactSection />
+        <div
+                   
+                   className=" rounded-lg fixed shadow-lg overflow-hidden left-5 bottom-4"
+                   style={{ width: "230px", height: "130px" }}
+                 >
+                    <Suspense fallback={<VideoSkeleton />}>
+
+      <iframe 
+  src="https://www.youtube.com/embed/s97oMJe5pYY?autoplay=1&mute=1" 
+  title="Shayan Ali’s Impressive Science Exhibition Project | Class 7 Student Presentation"
+  frameBorder="0" 
+  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+  referrerPolicy="strict-origin-when-cross-origin" 
+  allowFullScreen 
+  className="w-full h-full">
+</iframe>
+
+      {/* allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"  */}
+      {/* <iframe width="640" height="360" src="https://www.youtube.com/embed/s97oMJe5pYY" title="&quot;Shayan Ali’s Impressive Science Exhibition Project | Class 7 Student Presentation&quot;" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe> */}
+      {/* <track
+        src="/path/to/captions.vtt"
+        kind="subtitles"
+        srcLang="en"
+        label="English"
+      /> */}
+      {/* Your browser does not support the video tag.
+    </video> */}
+      </Suspense>
+                 </div>
       </Box>
       <Footer />
     </Box>

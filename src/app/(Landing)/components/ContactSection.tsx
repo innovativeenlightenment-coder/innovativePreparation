@@ -34,9 +34,9 @@ const contactFormSchema = z.object({
 type ContactFormValues = z.infer<typeof contactFormSchema>;
 
 const companyInfo = {
-  address: "Vedika Heights, Shivaji Rd, Miraj, Maharashtra 416410",
-  email: "shayanalimujawar13@gmail.com",
-  phone: "+91 9421567466",
+  address: "Vedika Heights, Shivaji Rd, Miraj- 416410 Dist- Sangli, Maharashtra ",
+  email: "innovativetestprep@hotmail.com",
+  phone: "+91 9421567466 / +91 9881893510",
   hours: "Mon-Sat: 9:00 AM - 6:00 PM",
 };
 
@@ -63,7 +63,7 @@ export default function ContactSection() {
   }
 
   return (
-    <section id="contact" className="py-8 bg-gray-100">
+    <section id="contact" className="py-8 bg-gray-50">
       <div className="container mx-auto px-4">
         <div className="text-center mb-6">
           <Typography variant="h4" component="h2" className="font-bold text-gray-900 mb-2">
@@ -76,64 +76,8 @@ export default function ContactSection() {
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
   {/* Left Column: Contact Info & Map */}
-  <div className="space-y-4">
-    {/* Contact Info Card */}
-    <Card className="bg-white p-4 rounded-2 shadow-md">
-      <CardContent className="p-0">
-        <Typography variant="h5" className="font-bold mb-3 text-gray-900">
-          Contact Information
-        </Typography>
-
-        <Box className="flex items-start gap-3 mb-3">
-          <LocationOn className="text-blue-500 mt-1" />
-          <div>
-            <Typography variant="subtitle1" className="font-medium text-gray-800">
-              Address
-            </Typography>
-            <Typography variant="body2" className="text-gray-600">
-              {companyInfo.address}
-            </Typography>
-          </div>
-        </Box>
-
-        <Box className="flex items-start gap-3 mb-3">
-          <Phone className="text-blue-500 mt-1" />
-          <div>
-            <Typography variant="subtitle1" className="font-medium text-gray-800">
-              Phone
-            </Typography>
-            <Typography variant="body2" className="text-gray-600">
-                  {companyInfo.phone}
-            </Typography>
-          </div>
-        </Box>
-
-        <Box className="flex items-start gap-3 mb-3">
-          <Email className="text-blue-500 mt-1" />
-          <div>
-            <Typography variant="subtitle1" className="font-medium text-gray-800">
-              Email
-            </Typography>
-            <Typography variant="body2" className="text-gray-600">
-                  {companyInfo.email}
-            </Typography>
-          </div>
-        </Box>
-
-        <Box className="flex items-start gap-3">
-          <AccessTime className="text-blue-500 mt-1" />
-          <div>
-            <Typography variant="subtitle1" className="font-medium text-gray-800">
-              Office Hours
-            </Typography>
-            <Typography variant="body2" className="text-gray-600">
-                  {companyInfo.hours}
-            </Typography>
-          </div>
-        </Box>
-      </CardContent>
-    </Card>
-
+  <div className="space-y-4 mt-2">
+   
     {/* Google Map */}
     <div className="rounded-2 overflow-hidden shadow-md h-64 w-full">
       <iframe
@@ -146,14 +90,73 @@ export default function ContactSection() {
         referrerPolicy="no-referrer-when-downgrade"
       />
     </div>
+     {/* Contact Info Card */}
+    <Card className="bg-white p-1 rounded-2 shadow-md">
+      <CardContent className="p-0">
+        <Typography variant="h5" className="font-bold mb-3 text-gray-900 font-bold">
+          {/* Contact Information */}
+        </Typography>
+
+        <Box className="flex items-start gap-3 mb-1 font-bold">
+          <LocationOn className="text-blue-500 mt-.5" />
+          <div>
+            {/* <Typography variant="subtitle1" className="font-medium text-gray-800">
+              Address
+            </Typography> */}
+            <Typography variant="body2" className="text-gray-600 mt-1">
+              {companyInfo.address}
+            </Typography>
+          </div>
+        </Box>
+
+        <Box className="flex items-start gap-3 mb-3">
+          <Phone className="text-blue-500 mt-0.5" />
+          <div>
+            {/* <Typography variant="subtitle1" className="font-medium text-gray-800">
+              Phone
+            </Typography> */}
+            <Typography variant="body2" className="text-gray-600 mt-1">
+                  {companyInfo.phone}
+            </Typography>
+          </div>
+        </Box>
+
+        <Box className="flex items-start gap-3 mb-3">
+          <Email className="text-blue-500 " />
+          <div>
+            {/* <Typography variant="subtitle1" className="font-medium text-gray-800">
+              Email
+            </Typography> */}
+            <Typography variant="body2" className="text-gray-600 mt-0.5">
+                  {companyInfo.email}
+            </Typography>
+          </div>
+        </Box>
+
+        <Box className="flex items-start gap-3">
+          <AccessTime className="text-blue-500 " />
+          <div>
+            {/* <Typography variant="subtitle1" className="font-medium text-gray-800">
+              Office Hours
+            </Typography> */}
+            <Typography variant="body2" className="text-gray-600">
+                  {companyInfo.hours}
+            </Typography>
+          </div>
+        </Box>
+      </CardContent>
+    </Card>
+
   </div>
 
   {/* Right Column: Contact Form */}
   <div>
+    
             <Card className="bg-white p-4 rounded-2 shadow-md">
               <CardContent className="p-0">
-                <Typography variant="h5" className="font-bold mb-3 text-gray-900">
+                <Typography variant="h5" className="font-bold mb-1 text-gray-900">
                   Send us your feedback
+                  <h6 className="text-sm text-gray-600">Connect us- 12x6</h6>
                 </Typography>
 
                 {formSubmitted ? (

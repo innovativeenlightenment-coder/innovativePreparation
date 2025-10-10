@@ -78,9 +78,12 @@ export default function Navbar() {
   };
 
   const navItems = [
+    
+    { name: "Home", href: "#home" },
+    
     { name: "Features", href: "#features" },
-    { name: "Exams", href: "#exams" },
     { name: "Pricing", href: "#pricing" },
+    // { name: "Exams", href: "#exams" },
     { name: "Testimonials", href: "#testimonials" },
     { name: "Contact", href: "#contact" }
   ];
@@ -94,7 +97,7 @@ const router = useRouter();
   return (
     <AppBar position="sticky" color="default" elevation={1} sx={{ bgcolor: 'white' }}>
       <Container maxWidth="lg">
-        <Toolbar disableGutters sx={{ py: 1 }}>
+        <Toolbar disableGutters >
           {/* Logo */}
           <Link href="/">
             <Box sx={{ display: 'flex', alignItems: 'center', cursor: 'pointer' }}>
@@ -108,10 +111,10 @@ const router = useRouter();
                   display: { xs: 'none', sm: 'block' }
                 }}
               >
-                DM Academy
+                Innovative Education
               </Typography> */}
                 <Box sx={{width:"100%",display:"flex",justifyContent:"center",alignItems:"center",}}>
-                  <Image src="/images/logos/myLogo.png" alt="Logo" width={200} height={100} style={{maxWidth:"260px",height:"auto"}}  />
+                  <Image src="/images/logos/logo-innovative.png" alt="Logo" width={200} height={100} style={{maxWidth:"250px",height:"auto"}}  />
                   </Box> 
             </Box>
           </Link>

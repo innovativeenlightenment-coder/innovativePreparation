@@ -5,68 +5,82 @@ import { Button } from "@mui/material"; // Updated import
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle } from "lucide-react";
 
-type ExamType = "jee" | "neet" | "cet";
+type ExamType = "foundation"|"jee" | "neet" | "cet";
 
 interface SlideContent {
   title: string;
   titleHighlight: string;
   description: string;
-  primaryButtonText: string;
-  primaryButtonColor: string;
-  secondaryButtonText: string;
-  secondaryButtonColor: string;
-  secondaryButtonBorder: string;
-  secondaryButtonHover: string;
-  benefit: string;
+    // primaryButtonText: string;
+    // primaryButtonColor: string;
+    // secondaryButtonText: string;
+    // secondaryButtonColor: string;
+    // secondaryButtonBorder: string;
+    // secondaryButtonHover: string;
+  benefit: string[];
   imageUrl: string;
   imageAlt: string;
 }
 
 export default function HeroSection() {
-  const [currentSlide, setCurrentSlide] = useState<number>(0);
-  const examTypes: ExamType[] = ["jee", "neet", "cet"];
+  const [currentSlide, setCurrentSlide] = useState<number>(1);
+  const examTypes: ExamType[] = ["foundation","jee", "neet", "cet"];
 
   const slideContent: Record<ExamType, SlideContent> = {
+    foundation:{
+      title: "Build a Strong Base, With Our ",
+      titleHighlight: "Foundation TestPrep",
+      description: "Success in competitive exams begins with the right foundation. Our Foundation Test Series is specially designed for students of Classes 8, 9, and 10 to strengthen concepts in Maths, Science, and Reasoning.",
+      // primaryButtonText: "Start Foundation Prep",
+      // primaryButtonColor: "bg-[#1976D2] hover:bg-blue-700",
+      // secondaryButtonText: "Learn More",
+      // secondaryButtonColor: "text-[#1976D2]",
+      // secondaryButtonBorder: "border-[#1976D2]",
+      // secondaryButtonHover: "hover:bg-blue-50",
+      benefit: ["Strong conceptual understanding", "Build problem-solving skills", "Prepare for future competitive exams"],
+      imageUrl: "./images/Slider/Fondation.jpg",
+      imageAlt: "Students studying foundational concepts"
+    },
     jee: {
-      title: "Ace Your",
-      titleHighlight: "JEE",
-      description: "Comprehensive preparation for JEE Main & Advanced with expert-led courses, practice tests, and personalized feedback.",
-      primaryButtonText: "Start JEE Prep",
-      primaryButtonColor: "bg-primary hover:bg-blue-700",
-      secondaryButtonText: "Learn More",
-      secondaryButtonColor: "text-primary",
-      secondaryButtonBorder: "border-primary",
-      secondaryButtonHover: "hover:bg-blue-50",
-      benefit: "90+ percentile guarantee",
-      imageUrl: "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&h=600",
+      title: "Crack JEE, With Our ",
+      titleHighlight: "JEE TestPrep",
+      description: "Our JEE Test Series empowers aspirants with the right practice and strategies to score high. It is designed by experienced faculty, includes concept-based tests, full-length mocks and detailed analysis.",
+      // primaryButtonText: "Start JEE Prep",
+      // primaryButtonColor: "bg-primary hover:bg-blue-700",
+      // secondaryButtonText: "Learn More",
+      // secondaryButtonColor: "text-primary",
+      // secondaryButtonBorder: "border-primary",
+      // secondaryButtonHover: "hover:bg-blue-50",
+      benefit: ["5000+ questions", "Extensive question banks", "Detailed performance analysis"],
+      imageUrl: "./images/Slider/JEE.jpg",
       imageAlt: "Students preparing for JEE exam"
     },
     neet: {
-      title: "Prepare for",
-      titleHighlight: "NEET",
-      description: "Master Biology, Physics, and Chemistry with our specialized NEET preparation courses designed by medical professionals.",
-      primaryButtonText: "Start NEET Prep",
-      primaryButtonColor: "bg-[#2E7D32] hover:bg-green-800",
-      secondaryButtonText: "Learn More",
-      secondaryButtonColor: "text-[#2E7D32]",
-      secondaryButtonBorder: "border-[#2E7D32]",
-      secondaryButtonHover: "hover:bg-green-50",
-      benefit: "Complete NCERT coverage",
-      imageUrl: "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&h=600",
+      title: "Your Journey Becoming a Doctor Starts, With Our ",
+      titleHighlight: "NEET TestPrep",
+      description: "Your Journey Becoming a Doctor Starts Here! The NEET Test Series is crafted by subject experts to give you real exam experience. With chapter-wise tests, mock exams, and detailed solutions, we prepare you to handle every question with ease.",
+      // primaryButtonText: "Start NEET Prep",
+      // primaryButtonColor: "bg-[#2E7D32] hover:bg-green-800",
+      // secondaryButtonText: "Learn More",
+      // secondaryButtonColor: "text-[#2E7D32]",
+      // secondaryButtonBorder: "border-[#2E7D32]",
+      // secondaryButtonHover: "hover:bg-green-50",
+      benefit: ["6000+ questions", "In-depth subject coverage", "Unlimited mock tests"],
+      imageUrl: "./images/Slider/NEET.jpg",
       imageAlt: "Medical students preparing for NEET"
     },
     cet: {
-      title: "Conquer",
-      titleHighlight: "CET",
-      description: "State-specific Common Entrance Test preparation with focused strategies and extensive mock tests for top college admissions.",
-      primaryButtonText: "Start CET Prep",
-      primaryButtonColor: "bg-[#F50057] hover:bg-pink-700",
-      secondaryButtonText: "Learn More",
-      secondaryButtonColor: "text-[#F50057]",
-      secondaryButtonBorder: "border-[#F50057]",
-      secondaryButtonHover: "hover:bg-pink-50",
-      benefit: "State-specific question banks",
-      imageUrl: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=800&h=600",
+      title: "Journey to Engineering & Medical Success, With Our ",
+      titleHighlight: "CET TestPrep",
+      description: "Prepare smarter with our CET TestPrep Series, crafted by subject experts to match the real exam pattern. With chapter-wise practice tests, full-length mock exams, and step-by-step solutions.",
+      // primaryButtonText: "Start CET Prep",
+      // primaryButtonColor: "bg-[#F50057] hover:bg-pink-700",
+      // secondaryButtonText: "Learn More",
+      // secondaryButtonColor: "text-[#F50057]",
+      // secondaryButtonBorder: "border-[#F50057]",
+      // secondaryButtonHover: "hover:bg-pink-50",
+      benefit: ["Targeted practice tests", "Exam-specific strategies", "Comprehensive syllabus coverage"],
+      imageUrl: "./images/Slider/CET.jpg",
       imageAlt: "Students studying for CET exam"
     }
   };
@@ -89,12 +103,12 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <section className="bg-white py-12 md:py-20">
-      <div className="container mx-auto px-4">
+    <section className="bg-gray-100 py-8 md:py-12 px-2 lg:px-8" id="home">
+      <div className=" mx-auto px-4">
         <div className="flex flex-col-reverse md:flex-row items-center">
           {/* Text Content */}
-          <div className="w-full md:w-1/2 pt-10 md:pt-0 md:pr-8">
-            <div className="relative overflow-hidden h-[350px]">
+          <div className="w-full lg:w-1/2 pt-10 md:pt-0 md:pr-8">
+            <div className="relative overflow-hidden min-h-[200px] sm:min-h-[120px] md:min-h-[300px] ">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={getCurrentExamType()}
@@ -104,17 +118,17 @@ export default function HeroSection() {
                   transition={{ duration: 0.5 }}
                   className="absolute w-full"
                 >
-                  <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#212121] mb-4 font-roboto">
+                  <h1 className="text-lg md:text-2xl lg:text-3xl font-bold text-[#212121] mb-3 font-roboto">
                     {getCurrentSlide().title}{" "}
-                    <span className={`text-${getCurrentExamType() === "jee" ? "primary" : getCurrentExamType() === "neet" ? "[#2E7D32]" : "[#F50057]"}`}>
+                    <span className={`text-xl md:text-2xl lg:text-3xl  text-${getCurrentExamType() === "jee" ? "[#aa0606]" : getCurrentExamType() === "neet" ? "[#07b810]" : getCurrentExamType()==="foundation"?"[#ff5e00]": "[#0059d5]"}`}>
                       {getCurrentSlide().titleHighlight}
                     </span>{" "}
-                    Exam
+                    
                   </h1>
-                  <p className="text-lg text-gray-700 mb-6">
+                  <p className="text-md text-gray-700 mb-4">
                     {getCurrentSlide().description}
                   </p>
-                  <div className="flex flex-col sm:flex-row gap-4">
+                  {/* <div className="flex flex-col sm:flex-row gap-4">
                     <Button
                       className={`px-6 py-6 ${getCurrentSlide().primaryButtonColor} text-white rounded-lg`}
                     >
@@ -126,19 +140,26 @@ export default function HeroSection() {
                     >
                       {getCurrentSlide().secondaryButtonText}
                     </Button>
-                  </div>
-                  <div className="mt-8">
+                  </div> */}
+                 <div className="hidden md:block">
+                  {
+                    getCurrentSlide().benefit.map((benefit, index) => (
+                       <div className="mt-2" key={index}>
                     <div className="flex items-center">
                       <div className={`${
-                        getCurrentExamType() === "jee" ? "bg-green-100 text-[#2E7D32]" : 
-                        getCurrentExamType() === "neet" ? "bg-green-100 text-[#2E7D32]" : 
-                        "bg-pink-100 text-[#F50057]"
+                        getCurrentExamType() === "foundation" ? "bg-orange-100 text-[#ff5e00]" :
+                         getCurrentExamType() === "jee" ? "bg-100 text-[#aa0606]" : 
+                        getCurrentExamType() === "neet" ? "bg-green-100 text-[#07b810]" : 
+                        "bg-blue-100 text-[#0059d5]"
                       } p-2 rounded-full`}>
                         <CheckCircle className="w-5 h-5" />
                       </div>
-                      <span className="ml-2 text-gray-700">{getCurrentSlide().benefit}</span>
+                      <span className="ml-2 text-gray-700">{benefit}</span>
                     </div>
                   </div>
+                    ))
+                  }
+                 </div>
                 </motion.div>
               </AnimatePresence>
             </div>
@@ -159,8 +180,8 @@ export default function HeroSection() {
           </div>
 
           {/* Hero Image */}
-          <div className="w-full md:w-1/2 flex justify-center">
-            <div className="relative h-64 md:h-96 w-full">
+          <div className="w-full lg:w-1/2 flex justify-center">
+            <div className="relative h-60 md:h-80 w-full">
               <AnimatePresence>
                 {examTypes.map((type, index) => (
                   currentSlide === index && (

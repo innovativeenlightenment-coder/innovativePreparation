@@ -18,12 +18,13 @@ import {
   Send as SendIcon
 } from "@mui/icons-material";
 import SchoolIcon from "@mui/icons-material/School";
+import { red } from "@mui/material/colors";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <Box component="footer" sx={{ bgcolor: 'grey.900', color: 'white', pt: 8, pb: 4 }}>
+    <Box component="footer" sx={{ bgcolor: 'grey.900', color: 'white', pt: 8, pb: 4, letterSpacing: 2 }}>
       <Container maxWidth="lg">
         {/* Main Footer Content */}
         <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 4, mb: 8 }}>
@@ -32,13 +33,13 @@ export default function Footer() {
             <Box sx={{ display: 'flex', alignItems: 'center', mb: 2 }}>
               <SchoolIcon sx={{ fontSize: 32, color: 'white', mr: 1 }} />
               <Typography variant="h6" sx={{ fontWeight: 'bold' }}>
-                DM Academy
+                Innovative Education
               </Typography>
             </Box>
-            <Typography variant="body2" sx={{ color: 'grey.400', mb: 3 }}>
+            <Typography variant="body2" sx={{ color: 'grey.400', mb: 3, letterSpacing: 1 }}>
               Helping students achieve their dreams of getting into top colleges through quality test preparation and guidance.
             </Typography>
-            <Stack direction="row" spacing={2}>
+            {/* <Stack direction="row" spacing={2}>
               <IconButton size="small" sx={{ color: 'grey.500', '&:hover': { color: 'white' } }}>
                 <TwitterIcon fontSize="small" />
               </IconButton>
@@ -51,18 +52,18 @@ export default function Footer() {
               <IconButton size="small" sx={{ color: 'grey.500', '&:hover': { color: 'white' } }}>
                 <InstagramIcon fontSize="small" />
               </IconButton>
-            </Stack>
+            </Stack> */}
             <Box>
-              <Typography color="white" fontWeight={600} style={{marginTop:"20px"}}>
+              <Typography color="white" fontWeight={600} style={{ marginTop: "20px" }}>
                 <b><span>&nbsp;&nbsp;&nbsp;</span>  Powered By</b>
                 <br />
-                <Link  href={"https://myonlinehubs.com"}  >
-                <img src="./images/logos/logo-innovative-dark.png" style={{maxWidth:"250px",marginTop:"10px"}} />
+                <Link href={"https://myonlinehubs.com"}  >
+                  <img src="./images/logos/logo-innovative-dark.png" style={{ maxWidth: "200px", marginTop: "10px" }} />
                 </Link>
               </Typography>
             </Box>
           </Box>
-          
+
           {/* Quick Links */}
           <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 45%', lg: '1 1 30%' } }}>
             <Typography variant="h6" sx={{ mb: 3, fontWeight: 'bold' }}>
@@ -78,9 +79,9 @@ export default function Footer() {
                 { text: 'Contact Us', href: '#contact' }
               ].map((link) => (
                 <Box component="li" key={link.text} sx={{ mb: 1.5 }}>
-                  <Link 
-                    href={link.href} 
-                    underline="hover" 
+                  <Link
+                    href={link.href}
+                    underline="hover"
                     sx={{ color: 'grey.400', '&:hover': { color: 'white' } }}
                   >
                     {link.text}
@@ -89,9 +90,9 @@ export default function Footer() {
               ))}
             </Box>
           </Box>
-          
+
           {/* Exam Resources */}
-   {/*       <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 45%', lg: '1 1 30%' } }}>
+          {/*       <Box sx={{ flex: { xs: '1 1 100%', md: '1 1 45%', lg: '1 1 30%' } }}>
              <Typography variant="h6" sx={{ mb: 3, fontWeight: 'bold' }}>
               Exam Resources
             </Typography>
@@ -116,14 +117,24 @@ export default function Footer() {
               ))}
             </Box> 
           </Box>*/}
-          
+
           {/* Newsletter */}
           <Box sx={{ flex: { xs: '2 2 100%', md: '2 2 45%', lg: '2 2 30%' } }}>
-            <Typography variant="h6" sx={{ mb: 3, fontWeight: 'bold' }}>
-              Newsletter
+            <Typography variant="h6" sx={{ mb: 3, fontWeight: 'bold', color:'orange' }}>
+              Invest in Your Future
+            </Typography>
+            <Typography variant="body2" sx={{ color: 'orange.400', mb: 3 }}>
+              Join our Innovative Education Test Series and get access to high-quality questions, instant results, and expert guidance.
+              Prepare smart for JEE, NEET & CET and secure your success!
+<br/><br/>
+              – Team Innovative Education
+
+              Guiding Students to Excellence
             </Typography>
             <Typography variant="body2" sx={{ color: 'grey.400', mb: 3 }}>
-              Subscribe to our newsletter for the latest updates, exam tips, and special offers.
+              Expert Designed Question Bank Prepared by experienced faculty
+              Free Mock Tests & Practice Attempt unlimited mock tests anytime
+              Instant Results & Analysis Check your performance instantly
             </Typography>
             <Box component="form">
               <TextField
@@ -159,34 +170,34 @@ export default function Footer() {
                 }}
               />
               <Typography variant="caption" sx={{ color: 'grey.600' }}>
-                We respect your privacy. Unsubscribe at any time.
+                {/* We respect your privacy. Unsubscribe at any time. */}
               </Typography>
             </Box>
           </Box>
         </Box>
-        
+
         {/* Footer Bottom */}
         <Divider sx={{ borderColor: 'grey.800' }} />
-        
-        <Box 
-          sx={{ 
-            pt: 3, 
-            mt: 3, 
-            display: 'flex', 
-            flexDirection: { xs: 'column', md: 'row' }, 
-            justifyContent: 'space-between', 
-            alignItems: { xs: 'center', md: 'center' } 
+
+        <Box
+          sx={{
+            pt: 3,
+            mt: 3,
+            display: 'flex',
+            flexDirection: { xs: 'column', md: 'row' },
+            justifyContent: 'space-between',
+            alignItems: { xs: 'center', md: 'center' }
           }}
         >
           <Typography variant="body2" sx={{ color: 'grey.500', mb: { xs: 2, md: 0 } }}>
-            © {currentYear} DM Academy. All rights reserved.
+            © {currentYear} Innovative Education. All rights reserved.
           </Typography>
           <Stack direction="row" spacing={3}>
             {['Privacy Policy', 'Terms of Service', 'Cookie Policy'].map((text) => (
-              <Link 
-                key={text} 
-                href="#" 
-                underline="hover" 
+              <Link
+                key={text}
+                href="#"
+                underline="hover"
                 sx={{ color: 'grey.500', '&:hover': { color: 'white' }, fontSize: '0.875rem' }}
               >
                 {text}
